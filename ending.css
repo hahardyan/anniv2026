@@ -1,0 +1,81 @@
+#five.last {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff2d8;
+  text-align: center;
+  isolation: isolate;
+}
+#memoryFilm, .stardust, .memories, .memories section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#memoryFilm {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+#memoryFilm.playing { opacity: .30; }
+.stardust i {
+  position: absolute;
+  bottom: -12px;
+  animation: rising linear infinite;
+}
+.stardust i::after {
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: "";
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 4px currentColor;
+  animation: twinkle var(--blink) ease-in-out alternate infinite;
+}
+.stardust i.spark::after {
+  clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+.memories section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 2px 6px #000;
+}
+.memories h2, .memories h1 {
+  font: bold 37px Georgia, serif;
+  color: #ffe3ae;
+  margin: 0 0 17px;
+}
+.memories p,.memories em {
+  max-width: min(80%, 585px);
+  font: 23px/1.5 Georgia, serif;
+  margin: 0;
+  text-wrap: balance;
+}
+.memories p:only-child {font-style:italic;font-size:27px}
+.memories h1 {color:#ffc4cc;animation:softGlow 3s ease-in-out infinite alternate}
+.memories em {font-size:21px;font-style:italic}
+.memories small {margin-top:28px;letter-spacing:3px;font: bold 15px system-ui;}
+@keyframes softGlow {
+  from {text-shadow:0 0 4px #ffaaca33,0 2px 6px #000}
+  to {text-shadow:0 0 16px #ffaaca88,0 2px 6px #000}
+}
+@keyframes rising {to { transform: translate(var(--drift), calc(-100vh - 30px)); }}
+#game .stardust i { animation-name: risingGame }
+@keyframes risingGame {to { transform: translate(var(--drift), -520px); }}
+@keyframes twinkle {from {opacity:.15} to {opacity:.35}}
+@keyframes extraGlitter {from{opacity:.78} to{opacity:1}}
+@keyframes memoryLine {
+  0%,100% {opacity:0}
+  25%,76% {opacity:1}
+}
+@keyframes finalWords {from {opacity:0} to {opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .stardust i, .stardust i::after,.memories h1{animation-play-state:paused}
+}

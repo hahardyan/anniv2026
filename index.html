@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no"
+  />
+  <title>Hardi & Indy • Lima Tahun Bersama</title>
+  <style>
+    #chapterDate {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      background: #21182a;
+      color: #ffebc3;
+      font: bold 36px Georgia, serif;
+      letter-spacing: 2px;
+    }
+    #courage {
+      position:absolute;z-index:5;top:12%;left:50%;transform:translateX(-50%);
+      background:#281d3bef;color:#fff6db;border:3px solid #ffd098;border-radius:14px;
+      padding:8px 20px;text-align:center;box-shadow:0 4px #361b31;font-size:16px;
+    }
+    #courage div {position:relative;width:322px;height:21px;margin:9px auto;background:#635475;border-radius:12px;}
+    #courage i {position:absolute;transform:translateX(-50%);left:50%;width:16%;height:100%;background:#ed6486;border:2px solid #ffcdca;border-radius:6px}
+    #courage b {position:absolute;top:50%;transform:translate(-50%,-50%);font:23px monospace;color:white;text-shadow:0 2px 3px #421332}
+    #courage span {font-size:14px}
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #242036;
+      color: #fff4d9;
+      overflow: hidden;
+      font: 600 clamp(14px, 1.7vw, 19px)/1.42 system-ui;
+      touch-action: none;
+      user-select: none;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+    }
+    button,
+    header,
+    .tag,
+    #toast {
+      background: #24233c;
+      color: #fff5db;
+      border: 2px solid #ffdfa7;
+      border-radius: 10px;
+      font: 700 0.84em system-ui;
+      padding: 10px 15px;
+      box-shadow: 0 3px #150f24;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(1.23);
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+    header,
+    #tools {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    header {
+      cursor: default;
+    }
+    #tools {
+      left: auto;
+      right: 12px;
+    }
+    b {
+      color: #ffce78;
+    }
+    :is(#panel, #introPanel) {
+      background: #fff3d6;
+      color: #29233b;
+      border: 4px solid #27233e;
+      outline: 2px solid #ffd58c;
+      box-shadow: 0 6px #191429;
+      position: fixed;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 14px 20px;
+      width: min(92%, 840px);
+      border-radius: 14px;
+    }
+    :is(#speaker, #introSpeaker) {
+      font: bold 0.83em monospace;
+      color: #994236;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    :is(#words, #caption) {
+      margin: 5px 0 9px;
+    }
+    :is(#actions, #introActions) {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    :is(#actions, #introActions) button:first-child {
+      background: #a23e49;
+    }
+    :is(#actions, #introActions) button {
+      border: 0;
+    }
+    .tag,
+    #toast {
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+      padding: 3px 9px;
+      font-size: 13px;
+    }
+    #toast {
+      left: 50%;
+      top: 19%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 88%;
+      padding: 10px;
+      text-align: center;
+    }
+    #markers button {
+      position: fixed;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      color: #ffc363;
+      padding: 6px;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+    }
+    #quest {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: max-content;
+      max-width: 96%;
+    }
+    #quest button {
+      padding: 12px;
+    }
+    #help {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      background: #24233cee;
+      padding: 16px;
+      width: min(330px, 92%);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-height: 530px), (max-width: 600px) {
+      body {
+        font-size: 14px;
+      }
+      :is(#panel, #introPanel) {
+        padding: 8px 12px;
+        bottom: 12px;
+      }
+      button,
+      header {
+        padding: 7px 9px;
+      }
+      :is(#words, #caption) {
+        margin: 2px 0 5px;
+      }
+      #tools,
+      header {
+        gap: 4px;
+        top: 7px;
+      }
+      #tools {
+        right: 6px;
+      }
+      header {
+        left: 6px;
+      }
+      .tag {
+        font-size: 10px;
+      }
+      #toast {
+        top: 14%;
+      }
+    }
+    :is(#panel, #introPanel).portrait {
+      padding-left: clamp(82px, 12vw, 134px);
+    }
+    .portrait:before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 10px;
+      width: clamp(62px, 10vw, 106px);
+      aspect-ratio: 1;
+      background: url("actors.png") 8.8% 0% / 480% auto no-repeat;
+    }
+    .portrait.girl:before {
+      background-position: 8.8% 72.73%;
+    }
+    :is(#panel, #introPanel) {
+      background: linear-gradient(#fff8df, #ffe8c5);
+      border-color: #4e3035;
+    }
+    :is(#words, #caption) {
+      min-height: 2.8em;
+    }
+    #markers button {
+      color: #ffcf79;
+    }
+    #help {
+      max-height: 75vh;
+      overflow: auto;
+      touch-action: pan-y;
+    }
+    @media (max-height: 490px) {
+      :is(#panel, #introPanel).portrait {
+        padding-left: 77px;
+      }
+      .portrait:before {
+        width: 60px;
+      }
+    }
+    #toast.senior:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+    #toast.senior::before {
+      content: "";
+      flex: none;
+      width: 64px;
+      height: 76px;
+      background: url("senior.png") 19.4% top / 404% auto no-repeat;
+    }
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: #21182a;
+      display: grid;
+      place-items: center;
+      z-index: 8;
+    }
+    #advance {
+      position: relative;
+      display: block;
+      width: min(100vw, 177.68vh);
+      aspect-ratio: 1672/941;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: none;
+      background: #271b33;
+      container-type: inline-size;
+      transform: none;
+      filter: none;
+      opacity: 1;
+    }
+    #advance img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #markers button[data-j="5"],
+    #markers button[data-j="6"] {
+      width: auto;
+      height: auto;
+      white-space: nowrap;
+      font-size: clamp(12px, 1.3vw, 16px);
+      padding: 5px 10px;
+      border-radius: 12px;
+    }
+    #intro:not(.title) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #intro:not(.title) #advance {
+      width: min(100vw, calc((100dvh - 182px) * 2.26));
+      aspect-ratio: 1672/739;
+      flex-shrink: 0;
+    }
+    #intro:not(.title) img {
+      height: auto;
+    }
+    #introPanel {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      width: min(96vw, max(840px, 91vw));
+      margin-top: -4px;
+      cursor: pointer;
+    }
+    .title #introPanel,
+    #intro:not(.title) #introStatus {
+      display: none;
+    }
+    @media (max-height: 530px), (max-width: 600px) {
+      #intro:not(.title) #advance {
+        width: min(100vw, calc((100dvh - 140px) * 2.26));
+      }
+      #quest button {
+        padding: 7px;
+      }
+    }
+    @media (max-width: 530px) {
+      header {
+        font-size: 11px;
+        padding: 6px;
+      }
+      #tools button {
+        font-size: 10px;
+        padding: 5px;
+      }
+    }
+    #dateCard {
+      display: none;
+    }
+    .title #advance img {
+      mask-image: linear-gradient(black 28%, transparent 56%);
+    }
+    .title #caption {
+      display: none;
+    }
+    .title #dateCard {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(#170f23aa, #1e1627ed 55%, #21182a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font:
+        italic 2.5cqw Georgia,
+        serif;
+      letter-spacing: 0.06em;
+      animation: appear 1.3s both;
+    }
+    #dateCard strong {
+      margin-top: 1cqw;
+      font:
+        bold 5.2cqw Georgia,
+        serif;
+      color: #ffda9b;
+    }
+    #introStatus {
+      position: absolute;
+      left: 50%;
+      bottom: 23%;
+      transform: translateX(-50%);
+      color: #fff7e8;
+      background: #802d45;
+      border: 2px solid #f8d4ab;
+      padding: 0.6em 1.2em;
+      font-size: clamp(12px, 1.4cqw, 24px);
+      border-radius: 30px;
+      white-space: nowrap;
+    }
+    .title #introStatus {
+      bottom: 15%;
+    }
+    .watching #tools {
+      z-index: 9;
+    }
+    .watching #mode,
+    .watching #helpBtn {
+      display: none;
+    }
+    #introSound {
+      font-size: 12px;
+      padding: 7px 10px;
+    }
+    .watching #panel,
+    .watching #help {
+      display: none;
+    }
+    #fade {
+      position: fixed;
+      inset: 0;
+      background: #21182a;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .watching #toast {
+      z-index: 10;
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    html,
+    body {
+      background: #110f1c;
+      overscroll-behavior: none;
+      height: 100%;
+      width: 100%;
+      -webkit-user-select: none;
+    }
+    #game {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 800px;
+      height: 450px;
+      overflow: hidden;
+      isolation: isolate;
+      font: 600 16px/1.35 system-ui;
+      background: #241d30;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #game canvas {
+      width: 100%;
+      height: 100%;
+    }
+    #game #tools {
+      right: 10px;
+      top: 9px;
+      gap: 6px;
+      z-index: 10;
+    }
+    #game header {
+      top: 9px;
+      left: 10px;
+      font-size: 13px;
+      padding: 8px 11px;
+    }
+    #game #tools button {
+      min-height: 40px;
+      min-width: 40px;
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    #full svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+    }
+    #intro::before {
+      content: "";
+      position: absolute;
+      inset: -35px;
+      background: url("prologue.png") center 25% / cover;
+      filter: blur(24px) brightness(0.6);
+      pointer-events: none;
+    }
+    #game #advance {
+      width: min(100%, 800px);
+    }
+    #game #intro:not(.title) #advance {
+      width: 699px;
+    }
+    #game #introPanel,
+    #game #panel {
+      width: min(94%, 840px);
+      padding: 9px 16px;
+    }
+    #game #panel.portrait {
+      padding-left: 96px;
+    }
+    #game .portrait:before {
+      width: 76px;
+    }
+    #game #panel {
+      bottom: 11px;
+    }
+    #game #words,
+    #game #caption {
+      min-height: 2.7em;
+      margin: 3px 0 6px;
+    }
+    #game #actions button,
+    #game #introNext {
+      padding: 10px 16px;
+      font-size: 15px;
+    }
+    #game #help {
+      z-index: 12;
+      max-height: 355px;
+    }
+    #game #quest {
+      bottom: 8px;
+      max-width: 380px;
+    }
+    #game #goal {
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+    #game #markers button[data-j="5"],
+    #game #markers button[data-j="6"] {
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    #game #toast {
+      z-index: 13;
+      top: 14%;
+      white-space: normal;
+    }
+    #pad {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    #pad > * {
+      position: absolute;
+      pointer-events: auto;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    #stick,
+    #pad button {
+      border: 2px solid #ffedc7;
+      border-radius: 50%;
+      background: #21152baa;
+      box-shadow:
+        0 3px 0 #28182a88,
+        inset 0 0 0 4px #ffffff14;
+      opacity: 0.67;
+      color: #fff4d6;
+    }
+    #stick {
+      width: 136px;
+      height: 136px;
+      left: 22px;
+      bottom: 19px;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+    }
+    #stick svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #thumb {
+      display: block;
+      width: 57px;
+      height: 57px;
+      border-radius: 50%;
+      border: 2px solid #fff3d5;
+      background: linear-gradient(#ffedcaaf, #e5aa7699);
+      box-shadow: 0 4px 5px #1b122880;
+      pointer-events: none;
+    }
+    #stick.held,
+    #pad button:active,
+    #pad button.near {
+      opacity: 1;
+    }
+    #pad button {
+      padding: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      font: 800 26px/1 system-ui;
+      text-shadow: 0 2px 2px #210d22;
+    }
+    #pad small {
+      font: 700 12px system-ui;
+    }
+    #pad #interact {
+      right: 26px;
+      bottom: 54px;
+      width: 86px;
+      height: 86px;
+      background: #932f4cb8;
+    }
+    #pad #cancel {
+      right: 123px;
+      bottom: 22px;
+      width: 68px;
+      height: 68px;
+      font-size: 21px;
+    }
+    #pad #interact.near {
+      background: #a23e49;
+      box-shadow: 0 0 12px #ffdf88;
+    }
+    #chapter {
+      white-space: nowrap;
+    }
+    #game #goal {
+      background: #382641e8;
+    }
+    #game #panel {
+      z-index: 5;
+    }
+    #game #actions button {
+      font-size: 14px;
+    }
+    #game #actions button:hover {
+      filter: brightness(1.12);
+    }
+    #rideUI {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      color: #fff3c7;
+    }
+    #rideUI button {
+      pointer-events: auto;
+      touch-action: none;
+    }
+    #meter {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #life,
+    #distance,
+    #bubble {
+      background: #361d36ef;
+      border: 2px solid #ffe7a6;
+      border-radius: 11px;
+      padding: 5px 12px;
+      box-shadow: 0 3px #411e31;
+      font-weight: 800;
+    }
+    #life {
+      font-size: 23px;
+      letter-spacing: 3px;
+      color: #ff5670;
+    }
+    #trip {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34%;
+      font: 900 21px system-ui;
+      text-align: center;
+      text-shadow:
+        2px 2px #421b37,
+        -2px -2px #421b37,
+        2px -2px #421b37,
+        -2px 2px #421b37;
+    }
+    #track {
+      margin-top: 5px;
+      background: #401c34;
+      border: 2px solid #ffecb4;
+      border-radius: 9px;
+      height: 13px;
+      box-shadow: 0 2px #422031;
+    }
+    #progress {
+      height: 100%;
+      border-radius: 9px;
+      background: #ffbc47;
+      position: relative;
+    }
+    #progress:after {
+      content: "◆";
+      position: absolute;
+      right: -5px;
+      top: -7px;
+      font-size: 15px;
+    }
+    #bubble {
+      position: absolute;
+      left: 18%;
+      top: 19%;
+      max-width: 48%;
+      font-size: 14px;
+      background: #fff1d7;
+      color: #492941;
+      border-color: #492941;
+    }
+    .drive {
+      position: absolute;
+      border-radius: 50%;
+      width: 66px;
+      height: 66px;
+      font-weight: 900;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      background: #452842ad;
+      border: 3px solid #ffedc3;
+      left: 17px;
+      bottom: 14px;
+    }
+    #up {
+      bottom: 88px;
+    }
+    #gas,
+    #brake {
+      left: auto;
+      right: 18px;
+      bottom: 19px;
+      background: #16766fce;
+      width: 82px;
+      height: 82px;
+    }
+    #brake {
+      right: 110px;
+      background: #a2384ece;
+      width: 64px;
+      height: 64px;
+      font-size: 16px;
+    }
+    #pause {
+      position: absolute;
+      right: 13px;
+      top: 60px;
+      padding: 8px 14px;
+    }
+    .riding #game #tools {
+      top: 58px;
+      left: 13px;
+      right: auto;
+    }
+    .riding #game #introSound {
+      font-size: 12px;
+      min-height: 34px;
+      padding: 6px 9px;
+      background: #361d36cf;
+    }
+    .riding #game #full,
+    .riding header {
+      display: none;
+    }
+    #game .pressed {
+      filter: brightness(1.4);
+    }
+    #game #goal.switch {
+      background: #a33a53;
+    }
+    #game #tools {
+      z-index: 11;
+    }
+    #help {
+      overflow-y: auto;
+    }
+      #pantry,#newDay,#lunch {
+      position:absolute;inset:0;width:100%;height:100%;border:0;
+      z-index:30;background:#302038a6;
+    }
+    #pantry{background:#352435}
+    #newDay,#lunch{display:grid;place-items:center}
+    #newDay{background:#281d33;font:italic bold 30px Georgia;color:#ffdfb5;pointer-events:none}
+    #lunch article{width:405px;padding:16px 20px;border:5px solid #31223d;background:#fff1d5;color:#412639;border-radius:23px;box-shadow:0 0 0 2px #ffc576,0 9px #251729}
+    #lunch h2{margin:0 0 4px;font:900 26px Georgia;color:#74376c}
+    #lunch p{margin:0 0 9px;font-size:15px}
+    #lunch button{display:flex;align-items:center;gap:12px;width:100%;margin:7px 0;background:#fffbeb;color:#512940;padding:6px 11px;text-align:left;font-size:16px;box-shadow:0 2px #593455;border:2px solid #88475c}
+    #lunch button:focus-visible,#lunch button:hover{background:#ffdeb0}
+    #lunch output{display:block;min-height:20px;font-size:14px;color:#943749}
+    #lunch svg{width:46px;height:33px}
+    #game.care #goal{pointer-events:none;cursor:default}
+    #game.care #stick{width:112px;height:112px;left:10px;bottom:8px}
+    #game.care #interact{bottom:12px;right:12px;width:76px;height:76px}
+    #game.care #cancel{right:100px;bottom:8px;width:50px;height:50px;font-size:18px}
+    #game.care #interact:not(.near){opacity:.43}
+    #game.care #interact small{font-size:11px}
+
+    #game.island #goal {font-size:14px;pointer-events:none;max-width:360px;}
+    #game.island #stick {width:114px;height:114px;left:13px;bottom:12px}
+    #game.island #interact{right:24px;bottom:25px}
+    #game.island #interact small{font-size:11px}
+    #game.island #panel{background:#fff4daed}
+    #game.island #chapter{font-size:15px}
+    #game.island #quest{pointer-events:none}
+    #album{position:absolute;inset:0;pointer-events:none;display:grid;place-content:center;background:#14123199;z-index:7}
+    #album figure{margin:0;padding:10px;background:#fff4dc;box-shadow:0 8px 28px #1410227a;transform:rotate(-3deg);animation:printPhoto .5s ease-out}
+    #game #album canvas{width:455px;height:auto;display:block;position:static}
+    #game.island .portrait:before{background:var(--outfits) 8.7% 0% / 460% auto no-repeat}
+    #game.island .portrait.girl:before{background-position:8.7% 42.6%}
+    #album figcaption{color:#532439;text-align:center;font:bold italic 18px Georgia;padding:10px 0 3px}
+    #album button{pointer-events:auto;justify-self:center; margin-top:26px}
+    @keyframes printPhoto{from{transform:translateY(65px) rotate(3deg);opacity:0}}
+    #closing{position:absolute;inset:0;pointer-events:none;text-align:center;color:#fff6d0;background:linear-gradient(#25123091,transparent 42%);text-shadow:0 2px 5px #391333;animation:arrive 1.6s ease-out}
+    #closing h1{font:italic bold 39px Georgia;margin:48px 0 5px}
+    #closing span{font:700 15px system-ui;letter-spacing:2px}
+    @keyframes arrive{from{opacity:0}}
+      #game .merese-photo {
+      position:absolute;
+      inset: 0 0 auto;
+      height: 51%;
+      display:grid;
+      place-items:center;
+      margin:0;
+      pointer-events:none;
+    }
+    .merese-photo img {
+      width:auto;
+      height:auto;
+      max-height:196px;
+      max-width:39%;
+      padding:7px 7px 17px;
+      background:#fffaf0;
+      box-shadow:0 5px 15px #30173575;
+      transform:rotate(-2deg);
+      object-fit:contain;
+    }
+  #reef {position:absolute;inset:0;z-index:6;pointer-events:none}
+#swim-meter,
+#swim-tip {
+  font: inherit;
+  color: inherit;
+  background: #241e39e8;
+  border: 2px solid #ffe4aa;
+  box-shadow: 0 3px #19152b99;
+  border-radius: 10px;
+  padding: 8px 13px;
+}
+#swim-meter {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 4;
+}
+#swim-pause {
+  font-size: 13px;
+  height: 40px;
+  padding: 6px 9px;
+}
+#swim-tip {
+  position: absolute;
+  bottom: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  pointer-events: none;
+}
+.stroke {
+  position: absolute;
+  bottom: 17px;
+  pointer-events: auto;
+  border-radius: 50%;
+  border: 2px solid #fff5d3bb;
+  display: grid;
+  place-items: center;
+  background: #17153578;
+}
+#swim-meter {
+  background: #082b49e8;
+  border-color: #95edff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#swim-life {
+  color: #ff8199;
+  letter-spacing: 3px;
+  font-size: 19px;
+}
+#swim-meter b {
+  color: #ffcb79;
+}
+#swim-travel {
+  height: 9px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #477389;
+  width: clamp(100px, 20vw, 215px);
+}
+#swim-travel i {
+  display: block;
+  height: 100%;
+  background: #87f3d2;
+}
+#swim-pause {
+  pointer-events: auto;
+  position: absolute;
+  top: 10px;
+  right: 170px;
+  z-index: 6;
+}
+.stroke {
+  bottom: 19px;
+  width: 106px;
+  height: 106px;
+  background: #072a49a6;
+  color: #fff;
+  align-content: center;
+  gap: 3px;
+  text-shadow: 0 2px 3px #132640;
+  box-shadow:
+    inset 0 0 0 6px #fff2,
+    0 4px #00112f69;
+}
+.stroke svg {
+  width: 46px;
+  height: 39px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+#left {
+  left: 22px;
+}
+#right {
+  right: 22px;
+}
+#right svg {
+  transform: scaleX(-1);
+}
+.stroke.lit {
+  border: 3px solid #ffe9a9;
+  color: #fff1bd;
+  background: #126799b8;
+  box-shadow:
+    0 0 20px #8ceaffbb,
+    inset 0 0 0 5px #8ceaff50;
+}
+.stroke.hit {
+  background: #00ac99;
+  transform: scale(0.93);
+}
+#swim-tip {
+  bottom: 21px;
+  background: #092c4ce8;
+  border-color: #9ae7ff;
+  white-space: nowrap;
+}
+#swim-tip.strong {
+  background: #813247;
+  border-color: #ffe08b;
+}
+#swim-resume {
+  position: absolute;
+  inset: 0;
+  background: #04233899;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  z-index: 11;
+}
+#five {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  background: #22152a99;
+  text-align: center;
+  color: #fff0c6;
+}
+#five button {
+  cursor: pointer;
+  font: 700 16px system-ui;
+  padding: 11px 19px;
+  color: white;
+  background: #983c58;
+  border: 2px solid #ffdcad;
+  border-radius: 12px;
+  box-shadow: 0 4px #51213c;
+}
+#five button:active {
+  transform: translateY(3px);
+}
+.giftCard {
+  display: grid;
+  justify-items: center;
+  gap: 37px;
+  font-size: 18px;
+  text-shadow: 1px 2px 3px #29122b;
+}
+.giftCard small {
+  background: #33182d;
+  padding: 9px 25px;
+  border-radius: 25px;
+}
+#five .parcel {
+  position: relative;
+  width: 172px;
+  height: 138px;
+  background: #e77285;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 -13px #5c24474d,
+    0 13px 24px #1c0c2766;
+  animation: floatBox 1.7s ease-in-out infinite;
+  touch-action: none;
+}
+#five .parcel.blue {
+  background: #5685a8;
+}
+.parcel:before,
+.parcel:after {
+  content: "";
+  position: absolute;
+  background: #ffdf8c;
+  inset: 0 43%;
+}
+.parcel:after {
+  inset: 32% 0 51%;
+}
+.parcel b {
+  position: relative;
+  z-index: 1;
+  font: bold 48px Georgia;
+  text-shadow: 0 3px #bd5467;
+  color: #fff6e2;
+}
+.parcel i:before,
+.parcel i:after {
+  content: "";
+  position: absolute;
+  bottom: 99%;
+  left: 50%;
+  width: 47px;
+  height: 27px;
+  border: 9px solid #ffe5a1;
+  border-radius: 90% 50% 90% 0;
+}
+.parcel i:after {
+  transform: scaleX(-1);
+  left: auto;
+  right: 50%;
+}
+@keyframes floatBox {
+  50% {
+    filter: brightness(1.17);
+  }
+}
+#five:has(#pats) {
+  background: none;
+  align-items: end;
+  padding-bottom: 15px;
+}
+#pats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+#pats progress {
+  accent-color: pink;
+  width: 140px;
+}
+#five #kissButton {background:#be486b;min-width:110px}
+#five #patButton {background:#57457d;min-width:110px}
+#pats small{min-width:80px}
+.kissHeart {position:absolute;pointer-events:none;z-index:8;text-shadow:0 2px #9e3753,0 0 8px #ffabc780}
+body:has(#together){touch-action:auto}
+#together{
+ position:fixed;inset:0;z-index:500;background:#20112baa;backdrop-filter:blur(5px);display:flex;overflow:auto;
+ touch-action:pan-y;overscroll-behavior:contain;padding:12px max(12px,env(safe-area-inset-left));font:600 16px/1.4 system-ui;color:#482b36;
+}
+.talkCard{width:min(100%,720px);margin:auto;background:#fff4dc;border:3px solid #633447;box-shadow:0 0 0 3px #eabe82,0 10px 35px #24112580;border-radius:20px;padding:20px 26px}
+.topline,.controls,.writing label,.steps,.tagName{display:flex;align-items:center;gap:10px}
+.topline,.controls{justify-content:space-between}
+.topline{color:#963553;font-size:14px}
+.steps{gap:5px;margin-top:9px}
+.steps i{height:5px;flex:1;background:#e7d1bd;border-radius:5px}
+.steps .lit{background:#b94762}
+#together h2{font:bold clamp(19px,3vw,24px)/1.24 Georgia;margin:16px 0}
+#together button{background:#983c58;border:2px solid #6d2943;box-shadow:0 3px #60253b;color:#fff9eb;padding:10px 16px;font-size:15px;min-height:43px}
+#together button:disabled{opacity:.53;cursor:default}
+#together button.soft{background:#ffecd2;color:#713047}
+#together small,.writing label{color:#775252;font-size:13px}
+.tagName{font-size:17px;gap:6px}
+.tagName span{background-image:var(--pair);width:34px;height:34px;background-size:224px 224px;background-position:-20px -75px;background-repeat:no-repeat}
+.tagName.Hardi span{background-position:-20px 0}
+.Indy{color:#983451}
+.Hardi{color:#295371}
+#reply{display:block;resize:vertical;box-sizing:border-box;width:100%;min-height:76px;margin-top:7px;border:2px solid #d8af8f;border-radius:10px;background:#fffdf6;color:#352737;padding:10px 13px;font:400 17px/1.4 system-ui;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+#reply:focus{outline:2px solid #a73a61;outline-offset:1px}
+.controls{margin-top:15px}
+.handover{text-align:center}
+.handover .controls,.handover .tagName{justify-content:center}
+.reveal .contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.response{padding:10px 14px;border-radius:12px;background:#ffe1de}
+.response.Hardi{background:#dcecf0}
+.response p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500;color:#402d37;margin:7px 0 3px;user-select:text;-webkit-user-select:text}
+@media(max-height:420px){
+ .talkCard{padding:12px 20px}
+ #together h2{font-size:20px;margin:9px 0}
+ .controls{margin-top:9px}
+ #reply{height:78px;margin-top:4px}
+}
+@media(max-height:260px){
+ .writing .topline,.writing .steps,.writing .controls small{display:none}
+ .writing h2{font-size:16px!important}
+ .writing .controls{justify-content:flex-end}
+ #reply{min-height:58px;height:58px}
+}
+@media(max-width:540px){
+ .talkCard{padding:16px 12px}
+ .controls{flex-wrap:wrap;justify-content:center}
+ .controls button{width:100%}
+ .response{padding:8px;font-size:15px}
+ .topline{font-size:12px}
+}
+
+</style>
+  <link rel="stylesheet" href="ending.css">
+  <body>
+    <main id="game">
+      <header id="chapter"></header>
+      <div id="rideUI" hidden>
+        <div id="meter">
+          <strong id="life"></strong>
+          <div id="trip">
+            Antar Indy ke Travel
+            <div id="track"><div id="progress"></div></div>
+          </div>
+          <span id="distance"></span>
+        </div>
+        <div id="bubble" hidden></div>
+        <button class="drive" id="up" aria-label="Naik jalur">▲</button
+        ><button class="drive" id="down" aria-label="Turun jalur">▼</button>
+        <button class="drive" id="brake">REM</button
+        ><button class="drive" id="gas">GAS</button>
+        <button id="pause" aria-label="Jeda">Ⅱ</button>
+      </div>
+      <div id="tools">
+        <button id="full" title="Layar penuh">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path />
+          </svg>
+        </button>
+        <button id="introSound" aria-pressed="true">Suara aktif</button
+        ><button id="mode">Bergantian</button><button id="helpBtn">?</button>
+      </div>
+      <div id="markers"></div>
+      <div id="rus" class="tag" hidden>🔹 Hardi</div>
+      <div id="pio" class="tag" hidden>🌸 Indy</div>
+      <div id="panel">
+        <div id="speaker"></div>
+        <div id="words"></div>
+        <div id="actions"></div>
+      </div>
+      <div id="quest" hidden>
+        <button id="goal"></button>
+      </div>
+      <div id="toast" hidden></div>
+      <div id="pad" hidden>
+        <div id="stick" aria-label="Joystick empat arah">
+          <svg viewBox="0 0 136 136" fill="currentColor">
+            <path
+              d="M68 9l-8 11h16z M68 127l-8-11h16z M9 68l11-8v16z M127 68l-11-8v16z"
+            />
+            <circle
+              cx="68"
+              cy="68"
+              r="41"
+              fill="none"
+              stroke="currentColor"
+              opacity=".38"
+            /></svg
+          ><span id="thumb"></span>
+        </div>
+        <button id="interact">A<small>Tujuan</small></button>
+        <button id="cancel" aria-label="Berhenti">B<small>Stop</small></button>
+      </div>
+      <div id="help" hidden>
+        Geser joystick kiri untuk berjalan. A menuju tujuan atau berinteraksi di
+        dekatnya. B menghentikan langkah otomatis. Ikon empat sudut membuka
+        layar penuh.<br /><br />
+        Sapa Gita dan Aldi dengan mengetuk nama mereka. Pilih jawaban Indy,
+        lalu ketuk ★ di kursinya. Saat Hardi datang, ketuk Indy atau tombol Hampiri
+        Indy. Pilih sapaan Hardi di samping meja Indy. Ketuk lantai atau gunakan
+        WASD / panah dan tekan E untuk berinteraksi. Gunakan Switch untuk
+        berpindah peran saat diminta. Saat naik motor gunakan ↑ ↓ untuk pindah
+        jalur, → untuk gas dan ← untuk rem. Hindari kendaraan dan lubang. Ambil
+        hati untuk menambah skor.
+      </div>
+
+      <section id="intro" class="title">
+        <button id="advance" aria-label="Mulai cerita">
+          <img src="prologue.png" alt="Gedung Bispar pada pagi hari" />
+
+          <span id="dateCard"
+            >Suatu hari pada Bulan<strong>Februari 2021</strong></span
+          >
+          <span id="introStatus">Mulai cerita ▶</span>
+        </button>
+        <div id="introPanel">
+          <div id="introSpeaker">Indy</div>
+          <div id="caption"></div>
+          <div id="introActions"><button id="introNext">Lanjut ▼</button></div>
+        </div>
+      </section>
+
+      <div id="fade"></div>
+    </main>
+    <script src="story.js"></script>
+    <script src="office.js"></script>
+    <script src="pulse.js"></script>
+    <script src="voice.js"></script>
+    <script src="music.js"></script>
+    <script src="prologue.js"></script>
+    <script src="mobile.js"></script>
+    <script src="ride.js"></script>
+    <script src="jakarta.js"></script>
+    <script src="pantry.js"></script>
+    <script src="care.js"></script>
+    <script src="foto.js"></script>
+    <script src="snorkel.js"></script>
+    <script src="island.js"></script>
+    <script src="ending.js"></script>
+    <script src="anniversary.js"></script>
+    <script src="play.js"></script>
+  </body>
+</html>
