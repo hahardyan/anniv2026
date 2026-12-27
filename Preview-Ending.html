@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardi &amp; Indy · Penutup</title>
+<link rel="stylesheet" href="ending.css">
+<style>
+body {margin:0;background:#100d15;color:#ffeac7;font:16px system-ui}
+body, #intro {display:grid;place-content:center;height:100dvh;text-align:center}
+button {background:#8c394e;border:1px solid #ffdbae;border-radius:14px;color:white;font:bold 16px system-ui;padding:12px 23px}
+#introSound{position:absolute;top:10px;right:10px;z-index:3;font-size:13px;padding:9px}
+#intro h1{font:30px Georgia}
+@media(max-width:660px){.memories h1,.memories h2{font-size:26px;padding:0 12px}.memories p,.memories em,.memories p:only-child{font-size:19px}}
+</style>
+<div id="intro"><h1>Hardi &amp; Indy</h1><button id="go">Mulai penutup ♡</button></div>
+<div id="five"></div>
+<button id="introSound" aria-pressed="true">Suara aktif</button>
+<script>
+const voice = {musicContext:()=>null};
+const sound=document.getElementById("introSound");
+sound.onclick=()=>{
+  const muted=sound.getAttribute("aria-pressed")==="true";
+  sound.setAttribute("aria-pressed",String(!muted));
+  sound.textContent=muted?"Suara mati":"Suara aktif";
+};
+</script>
+<script src="music.js"></script>
+<script src="ending.js"></script>
+<script>
+document.getElementById("go").onclick=()=>{
+  document.getElementById("intro").remove();
+  SceneMusic.play("ending");
+  playMemories(document.getElementById("five"));
+};
+</script>
+</html>

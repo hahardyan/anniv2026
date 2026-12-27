@@ -1,0 +1,66 @@
+OUR LITTLE JOURNEY • HARDI & INDY
+Bab 1 — Awal Pertemuan, Februari 2021
+Versi 1.0.2 • Satu pemain
+
+GITHUB PAGES
+Ekstrak ZIP. Unggah isi folder, termasuk index.html, seluruh JS, CSS, PNG, WEBP, WAV, dan MP3 ke root repositori. Jangan unggah ZIP saja. Pilih Settings → Pages → Deploy from a branch → main → / (root), lalu Save. Jika nama branch berbeda gunakan branch berisi index.html. Gunakan URL Pages setelah proses selesai. Tidak perlu Node.js atau database. Situs dapat diakses orang lain yang mengetahui alamatnya. Periksa privasi sebelum membagikan.
+
+UNTUK MENCOBA SENDIRI
+Buka Hardi-Indy-v102.html yang dibagikan terpisah di browser. Bunyi dialog menggunakan sampel yang tertanam di pulse.js. Gunakan tombol Suara untuk mematikan atau menyalakannya kembali. Mainkan mendatar, gunakan ikon empat sudut untuk layar penuh. Muat ulang akan memulai ulang cerita.
+
+KANTOR
+Ketuk nama rekan kerja, bintang, atau tombol misi. Alternatifnya gunakan joystick dan A. B membatalkan jalan otomatis. Di komputer gunakan WASD atau panah dan E. Ketuk pilihan dialog. Pemain berpindah ke Hardi setelah Indy duduk. Gunakan tombol Switch saat muncul.
+• Keping 1 — Periksa laptop Indy dan pilih cara Hardi membantu.
+• Keping 2 — Ambil dan antarkan milk tea. Pilih jawaban Indy.
+• Keping 3 — Menuju pintu keluar, lalu antar Indy ke travel.
+
+PERJALANAN
+Motor matic melaju sendiri. ▲ ▼ untuk pindah jalur, tahan GAS atau REM untuk mengatur kecepatan. Gunakan tombol panah di komputer. Tekan II atau spasi untuk jeda. Perhatikan jalur roda. Hati menjadi skor tambahan, genangan memperlambat, kendaraan dan lubang mengurangi nyawa. Setelah gagal pilih Ulangi perjalanan. Main lagi mengulang seluruh cerita.
+
+KOMPONEN
+scooter.png — pasangan dan motor putih, latar transparan.
+traffic.png — angkot, mobil merah, lubang dengan kerucut, genangan. Koordinat potongan ada di atlas pada ride.js.
+sunset.png — panorama kota sore. terminal.png — loket travel transparan.
+ride.js — jalan, animasi, hati, rintangan, kontrol dan skor.
+actors.png, desk.png, walk.png, senior.png, room.png — karakter dan objek kantor.
+office.js — kamera, pencahayaan, efek laptop dan milk tea.
+story.js, play.js, prologue.js — cerita, dialog, dan pergantian karakter.
+mobile.js, voice.js, pulse.js, dialog.wav — kontrol sentuh dan bunyi teks.
+
+Bab 2 — Jakarta
+Selesaikan Bab 1 atau tambahkan #map2 di akhir URL. A atau ketuk tujuan untuk berjalan otomatis. B berhenti. Gunakan joystick atau panah untuk berjalan manual. Di jembatan, tekan A atau spasi tiga kali saat hati berada di dalam zona merah muda yang bergerak. Pilih pesanan Indy setelah obrolan di Istiqlal.
+jakarta.js — dialog, kontrol, dan adegan Jakarta. jakarta.webp dan istiqlal.webp — latar.
+
+bridge.png — jembatan saat senja. duet.png — dua pose langkah bergandengan khusus jembatan.
+
+Bab 3 — Hal Kecil Tentang Kita
+Dari Jakarta, game otomatis kembali ke kantor. Pintasan kantor kedua memakai #map3.
+Gerakkan karakter dengan joystick, tombol arah, atau ketuk tempat tujuan. Tekan A atau E saat sudah dekat. Interaksi di kantor tidak berlangsung otomatis.
+Saat membuat kopi, tahan A di layar atau tombol A di keyboard untuk menuang. Putar joystick di layar dengan jari atau mouse sebanyak 20 kali. Setelah menekan Antar ke Hardi, permainan otomatis kembali ke kantor.
+care.js — alur kantor, menu makan siang, ikon, serta transisi.
+pantry.js — mini-game kopi lengkap dengan foto kemasan dan suara.
+
+Bab 4 — Lombok
+Foto akhir opsional. Baca foto/README.txt dan buka Cek-Foto.html untuk melihat hasil tanpa mengulang permainan.
+Setelah obrolan di kantor, layar memudar dan liburan dimulai otomatis. Buka #map4 untuk mencoba langsung.
+Ketuk kiri dan kanan secara bergantian, kira-kira empat ketukan per detik untuk tetap di tengah. Kayuh lebih cepat untuk naik dan kurangi ketukan untuk turun. Di komputer gunakan A dan D atau panah kiri dan kanan.
+Hindari karang, batu, ubur-ubur dan dasar laut. Saat arus kuat, ketuk enam kali per detik selama lima detik. Hati merah muda hanya menambah skor. Tiga nyawa habis berarti mengulang snorkeling saja.
+Di Bukit Merese, arahkan joystick ke atas atau ketuk bagian jalan di depan. Berhenti untuk mengisi stamina. Tekan A saat Hardi menawarkan bantuan. Nikmati senja di puncak. Setelah galeri, permainan langsung berlanjut ke Fore Coffee.
+island.js — logika Lombok dan efek ombak. lombok.png — empat latar ilustrasi. divers.png — penyelam. holiday.png — pakaian liburan, pose mendaki, dan pasangan di puncak.
+
+Bab 5 — Lima Tahun Bersama
+Mulai lewat Coba-Map5.html atau buka index.html#map5. Ketuk meja atau gerakkan joystick ke kanan, lalu tekan A untuk menyerahkan matcha. Jawab 8 pertanyaan bergantian di satu HP, usap atau ketuk setiap kado. Hardi otomatis memeluk Indy. Saat diminta, tekan Pukpuk perlahan 15 kali. Tombol Cium bisa ditekan berulang kali tanpa menambah hitungan. Ucapan anniversary tetap tampil di akhir.
+Untuk menyesuaikan pertanyaan, ubah daftar questions di anniversary.js dalam versi ZIP. Gunakan index.html untuk melihat perubahan. Versi HTML satu file terpisah tidak membaca perubahan kode di folder ZIP.
+
+Saling Mengenal Lebih Dalam
+Indy mengetik lebih dulu. Setelah disimpan, serahkan HP ke Hardi. Jawaban akan terlihat berdampingan setelah Hardi menyimpan jawabannya. Di pertanyaan terakhir, tekan Simpan kenangan untuk mengunduh semua jawaban sebelum melanjutkan ke kado. File berupa PNG atau TXT jika jawabannya sangat panjang.
+Jawaban tidak dikirim ke server. Jika browser mengizinkan, jawaban disimpan sementara di sessionStorage tab ini sampai lanjut ke kado atau mulai ulang obrolan. Setelah memuat ulang, buka kembali sesi tanya jawab di tab yang sama untuk melanjutkan. Jika penyimpanan diblokir, jawaban hanya tersimpan selama halaman terbuka.
+
+Musik dan pintasan
+music01.mp3 mulai setelah dialog terakhir Merese. Tiap foto tampil 14 detik. Musik memudar menjelang Map 5. Jika foto belum tersedia, senja tetap tampil sebentar.
+music02.mp3 mulai saat Pukpuk ke-15 dan diputar satu kali sampai selesai. Biarkan halaman tetap terbuka. Tombol Suara berlaku untuk musik dan efek suara.
+Cek-Foto.html membuka galeri, tanpa lanjut otomatis ke kafe. Ketuk layar jika musik belum terdengar saat membuka pintasan.
+Cek-Akhir.html membuka adegan pukpuk. Tekan Pukpuk 15 kali untuk mendengar musik penutup.
+Kedua MP3 perlu tetap satu folder dengan index.html. Jika dipublikasikan, foto dan audio ikut dapat diakses pengunjung.
+
+Video penutup opsional ada di video/ending.mp4. Baca video/README.txt. Buka Preview-Ending.html untuk langsung mencoba narasi dan video.
